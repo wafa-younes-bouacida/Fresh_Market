@@ -1,0 +1,12 @@
+<article class="product-details">
+  <img [src]="produit.imageUrl" [alt]="produit.nom" />
+
+  <h1>{{ produit.nom }}</h1>
+  <p>{{ produit.description }}</p>
+
+  <p>Prix : {{ produit.prix }} €</p>
+  <p>Quantité disponible : {{ produit.quantite }}</p>
+
+  <button type="button">Ajouter au panier</button>
+  <button type="button" (click)="closeDetails()">Fermer</button>
+</article>

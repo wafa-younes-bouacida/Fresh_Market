@@ -1,0 +1,19 @@
+<main class="container py-4">
+  @if (erreurChargement(); as erreur) {
+    <p role="alert">{{ erreur }}</p>
+  }
+
+  <app-search-bar (search)="rechercherProduits($event)"></app-search-bar>
+
+  <div class="row g-4">
+    @for (produit of produitsFiltres(); track produit.id) {
+      <div class="col-12 col-sm-6 col-lg-4">
+        <app-product-card [produit]="produit"></app-product-card>
+      </div>
+    }
+  </div>
+
+  @if (produits().length > 0 && produitsFiltres().length === 0) {
+    <p>Aucun produit ne correspond à votre recherche.</p>
+  }
+</main>

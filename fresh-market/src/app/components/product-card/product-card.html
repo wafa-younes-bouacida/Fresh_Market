@@ -1,0 +1,29 @@
+<article class="product-card">
+  <img [src]="produit.imageUrl" [alt]="produit.nom" class="product-card__image" />
+
+  <div class="product-card__content">
+    <h2 class="product-card__name">{{ produit.nom }}</h2>
+    <p class="product-card__description">{{ produit.description }}</p>
+
+    <div class="product-card__footer">
+      <span class="product-card__price">{{ produit.prix }} €</span>
+      <span class="product-card__quantity">Stock : {{ produit.quantite }}</span>
+    </div>
+
+    <button type="button" class="product-card__button">Ajouter au panier</button>
+    <button
+      type="button"
+      class="product-card__button product-card__details-button"
+      (click)="showDetails(produit)"
+    >
+      Voir les détails
+    </button>
+  </div>
+</article>
+
+@if (selectedProduct(); as produitSelectionne) {
+  <app-product-details
+    [produit]="produitSelectionne"
+    (close)="closeDetails()"
+  ></app-product-details>
+}
