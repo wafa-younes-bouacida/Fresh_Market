@@ -1,0 +1,28 @@
+{
+  "produits": [
+    {
+      "id": 1,
+      "nom": "Pommes",
+      "description": "Pommes rouges fraîches et croquantes.",
+      "prix": 2.5,
+      "quantite": 20,
+      "imageUrl": "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6"
+    },
+    {
+      "id": 2,
+      "nom": "Bananes",
+      "description": "Bananes mûres, idéales pour une collation.",
+      "prix": 1.8,
+      "quantite": 35,
+      "imageUrl": "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e"
+    },
+    {
+      "id": 3,
+      "nom": "Tomates",
+      "description": "Tomates fraîches cultivées localement.",
+      "prix": 3.2,
+      "quantite": 18,
+      "imageUrl": "https://images.unsplash.com/photo-1546470427-e26264be0b0d"
+    }
+  ]
+}
