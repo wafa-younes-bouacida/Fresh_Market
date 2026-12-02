@@ -1,19 +1,70 @@
-<main class="container py-4">
-  @if (erreurChargement(); as erreur) {
-    <p role="alert">{{ erreur }}</p>
-  }
+<main class="market-page">
+  <section class="market-hero" aria-labelledby="market-title">
+    <div class="market-hero__eyebrow">
+      <span class="market-hero__eyebrow-dot"></span>
+      NOTRE SÉLECTION
+    </div>
 
-  <app-search-bar (search)="rechercherProduits($event)"></app-search-bar>
-
-  <div class="row g-4">
-    @for (produit of produitsFiltres(); track produit.id) {
-      <div class="col-12 col-sm-6 col-lg-4">
-        <app-product-card [produit]="produit"></app-product-card>
+    <div class="market-hero__heading">
+      <div>
+        <h1 id="market-title">Le marché <span>de saison.</span></h1>
+        <p>De la fraîcheur, de la couleur et beaucoup de goût.</p>
       </div>
-    }
-  </div>
+      <p class="market-hero__count">
+        <strong>{{ produitsFiltres().length }}</strong>
+        {{ produitsFiltres().length === 1 ? 'produit' : 'produits' }} à découvrir
+      </p>
+    </div>
 
-  @if (produits().length > 0 && produitsFiltres().length === 0) {
-    <p>Aucun produit ne correspond à votre recherche.</p>
-  }
+    <app-search-bar (search)="rechercherProduits($event)"></app-search-bar>
+
+    @if (erreurChargement(); as erreur) {
+      <p class="market-error" role="alert">{{ erreur }}</p>
+    }
+  </section>
+
+  <div class="market-layout">
+    <aside class="market-aside">
+      <nav class="category-sidebar" aria-label="Filtrer par catégorie">
+        <h2>Catégories</h2>
+        <div class="category-sidebar__list">
+          @for (categorie of categories(); track categorie) {
+            <button
+              type="button"
+              class="category-sidebar__button"
+              [class.category-sidebar__button--active]="categorieSelectionnee() === categorie"
+              [attr.aria-pressed]="categorieSelectionnee() === categorie"
+              (click)="trierParCategorie(categorie)"
+            >
+              {{ categorie }}
+              <span>{{ nombreProduitsParCategorie(categorie) }}</span>
+            </button>
+          }
+        </div>
+      </nav>
+    </aside>
+
+    <section class="market-catalogue" id="catalogue" aria-labelledby="catalogue-title">
+      <header class="catalogue-header">
+        <div>
+          <span class="catalogue-header__eyebrow">LA SÉLECTION</span>
+          <h2 id="catalogue-title">À découvrir</h2>
+        </div>
+      </header>
+
+      <div class="product-grid">
+        @for (produit of produitsFiltres(); track produit.id) {
+          <app-product-card [produit]="produit"></app-product-card>
+        }
+      </div>
+
+      @if (produits().length > 0 && produitsFiltres().length === 0) {
+        <div class="catalogue-empty">
+          <span class="catalogue-empty__icon" aria-hidden="true">⌕</span>
+          <h3>Aucun produit trouvé</h3>
+          <p>Essaie avec un autre nom de produit.</p>
+        </div>
+      }
+    </section>
+  </div>
 </main>

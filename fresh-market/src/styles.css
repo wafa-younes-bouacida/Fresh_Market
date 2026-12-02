@@ -1,1 +1,61 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  color-scheme: light;
+  --color-page: #f7f7f2;
+  --color-surface: #fff;
+  --color-ink: #26342e;
+  --color-muted: #76827a;
+  --color-green: #1d4b3b;
+  --color-green-dark: #153a2e;
+  --color-green-soft: #e9eee7;
+  --color-border: #e7e9e2;
+  --shadow-card: 0 8px 24px rgb(34 49 40 / 5%);
+  --shadow-card-hover: 0 16px 36px rgb(34 49 40 / 11%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  color: var(--color-ink);
+  background: var(--color-page);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  color: var(--color-green-dark);
+  background: #dce8dd;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

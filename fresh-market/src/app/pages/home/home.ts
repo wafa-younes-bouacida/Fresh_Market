@@ -14,14 +14,21 @@ export class Home implements OnInit {
   produits = signal<Produit[]>([]);
   erreurChargement = signal<string | null>(null);
   termeRecherche = signal('');
+  categories = computed(() => [
+    'Tous',
+    ...new Set(
+      this.produits()
+        .map((produit) => produit.categorie)
+        .filter((categorie): categorie is string => Boolean(categorie)),
+    ),
+  ]);
+  categorieSelectionnee = signal('Tous');
   produitsFiltres = computed(() => {
     const terme = this.termeRecherche().trim().toLocaleLowerCase();
-
-    if (!terme) {
-      return this.produits();
-    }
+    const categorie = this.categorieSelectionnee();
 
     return this.produits().filter((produit) =>
+      (categorie === 'Tous' || produit.categorie === categorie) &&
       produit.nom.toLocaleLowerCase().includes(terme),
     );
   });
@@ -42,5 +49,17 @@ export class Home implements OnInit {
         this.erreurChargement.set('Impossible de charger les produits.');
       },
     });
+  }
+
+  trierParCategorie(categorie: string): void {
+    this.categorieSelectionnee.set(categorie);
+  }
+
+  nombreProduitsParCategorie(categorie: string): number {
+    if (categorie === 'Tous') {
+      return this.produits().length;
+    }
+
+    return this.produits().filter((produit) => produit.categorie === categorie).length;
   }
 }

@@ -1,8 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { registerLocaleData } from '@angular/common';
+import localeFr from '@angular/common/locales/fr';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 
 import { Home } from './home';
+
+registerLocaleData(localeFr, 'fr-FR');
 
 describe('Home', () => {
   let component: Home;
@@ -28,6 +32,7 @@ describe('Home', () => {
             prix: 2.5,
             quantite: 20,
             imageUrl: 'pommes.jpg',
+            categorie: 'Fruits',
           },
           {
             id: 2,
@@ -36,6 +41,16 @@ describe('Home', () => {
             prix: 1.8,
             quantite: 35,
             imageUrl: 'bananes.jpg',
+            categorie: 'Fruits',
+          },
+          {
+            id: 3,
+            nom: 'Tomates',
+            description: 'Tomates fraîches.',
+            prix: 3.2,
+            quantite: 18,
+            imageUrl: 'tomates.jpg',
+            categorie: 'Légumes',
           },
         ],
       });
@@ -70,7 +85,21 @@ describe('Home', () => {
     input.dispatchEvent(new Event('input'));
     fixture.detectChanges();
 
-    expect(compiled.textContent).toContain('Aucun produit ne correspond');
+    expect(compiled.textContent).toContain('Aucun produit trouvé');
+    expect(compiled.textContent).not.toContain('Bananes');
+  });
+
+  it('should filter products by the selected category', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const categoryButton = Array.from(
+      compiled.querySelectorAll<HTMLButtonElement>('.category-sidebar__button'),
+    ).find((button) => button.textContent?.includes('Légumes'));
+
+    categoryButton?.click();
+    fixture.detectChanges();
+
+    expect(compiled.textContent).toContain('Tomates');
+    expect(compiled.textContent).not.toContain('Pommes');
     expect(compiled.textContent).not.toContain('Bananes');
   });
 });

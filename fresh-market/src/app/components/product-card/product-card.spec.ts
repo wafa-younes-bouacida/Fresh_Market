@@ -1,6 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { registerLocaleData } from '@angular/common';
+import localeFr from '@angular/common/locales/fr';
 
 import { ProductCard } from './product-card';
+
+registerLocaleData(localeFr, 'fr-FR');
 
 describe('ProductCard', () => {
   let component: ProductCard;
@@ -36,7 +40,7 @@ describe('ProductCard', () => {
 
     expect(fixture.nativeElement.textContent).toContain('Pommes fraîches.');
 
-    fixture.nativeElement.querySelector('app-product-details button:last-child').click();
+    fixture.nativeElement.querySelector('app-product-details .product-details__close').click();
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('app-product-details')).toBeNull();

@@ -1,10 +1,11 @@
+import { CurrencyPipe } from '@angular/common';
 import { Component, Input, signal } from '@angular/core';
 import { Produit } from '../../models/produit';
 import { ProductDetails } from '../product-details/product-details';
 
 @Component({
   selector: 'app-product-card',
-  imports: [ProductDetails],
+  imports: [CurrencyPipe, ProductDetails],
   templateUrl: './product-card.html',
   styleUrl: './product-card.css',
 })

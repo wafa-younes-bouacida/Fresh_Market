@@ -1,23 +1,45 @@
 <article class="product-card">
-  <img [src]="produit.imageUrl" [alt]="produit.nom" class="product-card__image" />
+  <div class="product-card__image-wrap">
+    <img [src]="produit.imageUrl" [alt]="produit.nom" class="product-card__image" />
+    <span
+      class="product-card__stock"
+      [class.product-card__stock--unavailable]="produit.quantite <= 0"
+    >
+      <span class="product-card__stock-dot"></span>
+      {{ produit.quantite > 0 ? 'En stock' : 'Indisponible' }}
+    </span>
+  </div>
 
   <div class="product-card__content">
+    <p class="product-card__eyebrow">{{ produit.categorie || 'Frais & de saison' }}</p>
     <h2 class="product-card__name">{{ produit.nom }}</h2>
     <p class="product-card__description">{{ produit.description }}</p>
 
     <div class="product-card__footer">
-      <span class="product-card__price">{{ produit.prix }} €</span>
-      <span class="product-card__quantity">Stock : {{ produit.quantite }}</span>
+      <span class="product-card__price">
+        {{ produit.prix | currency: 'EUR' : 'symbol' : '1.2-2' : 'fr-FR' }}
+      </span>
+      <span class="product-card__quantity">{{ produit.quantite }} disponibles</span>
     </div>
 
-    <button type="button" class="product-card__button">Ajouter au panier</button>
-    <button
-      type="button"
-      class="product-card__button product-card__details-button"
-      (click)="showDetails(produit)"
-    >
-      Voir les détails
-    </button>
+    <div class="product-card__actions">
+      <button type="button" class="product-card__button" [disabled]="produit.quantite <= 0">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M10 4v12m-6-6h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        Ajouter au panier
+      </button>
+      <button
+        type="button"
+        class="product-card__details-button"
+        (click)="showDetails(produit)"
+      >
+        Voir le produit
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
   </div>
 </article>
 
