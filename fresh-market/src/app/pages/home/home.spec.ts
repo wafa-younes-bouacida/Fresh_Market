@@ -102,4 +102,40 @@ describe('Home', () => {
     expect(compiled.textContent).not.toContain('Pommes');
     expect(compiled.textContent).not.toContain('Bananes');
   });
+
+  it('should filter products within the selected price interval', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const minimumPrice = compiled.querySelector('#minimum-price') as HTMLInputElement;
+    const maximumPrice = compiled.querySelector('#maximum-price') as HTMLInputElement;
+
+    minimumPrice.value = '2.5';
+    minimumPrice.dispatchEvent(new Event('input'));
+    maximumPrice.value = '3.2';
+    maximumPrice.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    expect(compiled.textContent).toContain('Pommes');
+    expect(compiled.textContent).toContain('Tomates');
+    expect(compiled.textContent).not.toContain('Bananes');
+  });
+
+  it('should show one page of products and navigate to the next page', () => {
+    component.produitsParPage.set(2);
+    fixture.detectChanges();
+
+    let cards = fixture.nativeElement.querySelectorAll('app-product-card');
+    expect(cards.length).toBe(2);
+    expect(
+      fixture.nativeElement.querySelector('[aria-current="page"]')?.textContent.trim(),
+    ).toBe('1');
+
+    fixture.nativeElement.querySelector('[aria-label="Page suivante"]').click();
+    fixture.detectChanges();
+
+    cards = fixture.nativeElement.querySelectorAll('app-product-card');
+    expect(cards.length).toBe(1);
+    expect(
+      fixture.nativeElement.querySelector('[aria-current="page"]')?.textContent.trim(),
+    ).toBe('2');
+  });
 });

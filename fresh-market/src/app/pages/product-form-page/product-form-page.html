@@ -1,0 +1,7 @@
+<main>
+  @if (errorMessage) {
+    <p role="alert">{{ errorMessage }}</p>
+  }
+
+  <app-product-form (save)="saveProduct($event)" (cancel)="cancel()" />
+</main>
