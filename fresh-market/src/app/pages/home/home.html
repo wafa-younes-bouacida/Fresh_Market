@@ -1,7 +1,10 @@
 <main class="market-page">
   <section class="market-hero" aria-labelledby="market-title">
     <div class="market-hero__eyebrow">
-      <span class="market-hero__eyebrow-dot"></span>
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="m10 2 1.6 5.1L17 9l-5.4 1.9L10 16l-1.6-5.1L3 9l5.4-1.9L10 2Z" fill="currentColor"/>
+        <path d="m16 13 .8 2.2L19 16l-2.2.8L16 19l-.8-2.2L13 16l2.2-.8L16 13Z" fill="currentColor"/>
+      </svg>
       NOTRE SÉLECTION
     </div>
 
@@ -11,6 +14,11 @@
         <p>De la fraîcheur, de la couleur et beaucoup de goût.</p>
       </div>
       <p class="market-hero__count">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M4 5.5h12l-1.1 9H5.1L4 5.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M7.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="7.5" cy="16.5" r="1" fill="currentColor"/><circle cx="12.5" cy="16.5" r="1" fill="currentColor"/>
+        </svg>
         <strong>{{ produitsFiltres().length }}</strong>
         {{ produitsFiltres().length === 1 ? 'produit' : 'produits' }} à découvrir
       </p>
@@ -26,7 +34,13 @@
   <div class="market-layout">
     <aside class="market-aside">
       <nav class="category-sidebar" aria-label="Filtrer par catégorie">
-        <h2>Catégories</h2>
+        <h2>
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 4.5h14v11H3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M3 8h14M8 8v7.5" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          Catégories
+        </h2>
         <div class="category-sidebar__list">
           @for (categorie of categories(); track categorie) {
             <button
@@ -36,12 +50,90 @@
               [attr.aria-pressed]="categorieSelectionnee() === categorie"
               (click)="trierParCategorie(categorie)"
             >
-              {{ categorie }}
+              <span class="category-sidebar__label">
+                @if (categorie === 'Fruits') {
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M10 7.5c-3.1-3.7-6.5-.8-5.4 4.2.8 3.4 3 5.3 5.4 4.1 2.4 1.2 4.6-.7 5.4-4.1 1.1-5-2.3-7.9-5.4-4.2Z" stroke="currentColor" stroke-width="1.4"/>
+                    <path d="M10 7.4c-.1-2.6 1.4-4.2 4.1-4.5-.2 2.3-1.6 3.8-4.1 4.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                  </svg>
+                } @else if (categorie === 'Légumes') {
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M16.5 3.5C9.2 3.4 4 6 4 11.1c0 2.3 1.6 3.7 3.8 3.7 5.1 0 7.7-5.2 8.7-11.3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                    <path d="M3.5 17c2.5-4.3 5.6-6.6 10-9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                } @else if (categorie === 'Épices') {
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="m10 2 1.8 5.2L17 9l-5.2 1.8L10 16l-1.8-5.2L3 9l5.2-1.8L10 2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                    <path d="m16 13 .7 2.3L19 16l-2.3.7L16 19l-.7-2.3L13 16l2.3-.7L16 13Z" fill="currentColor"/>
+                  </svg>
+                } @else {
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M10 2.5 12 8l5.5 2-5.5 2-2 5.5L8 12l-5.5-2L8 8l2-5.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                  </svg>
+                }
+                {{ categorie }}
+              </span>
               <span>{{ nombreProduitsParCategorie(categorie) }}</span>
             </button>
           }
         </div>
       </nav>
+
+      <section class="price-filter" aria-labelledby="price-filter-title">
+        <h2 id="price-filter-title">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M12.5 7.3c-.5-.5-1.3-.8-2.2-.8-1.3 0-2.2.6-2.2 1.6 0 2.5 4.8 1 4.8 3.6 0 1-.9 1.8-2.4 1.8-.9 0-1.8-.3-2.5-.9M10 5.2v9.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          Prix
+        </h2>
+        <p class="price-filter__description">Choisis ton budget.</p>
+
+        <div class="price-filter__fields">
+          <label class="price-filter__field" for="minimum-price">
+            <span>Min.</span>
+            <span class="price-filter__input-wrap">
+              <input
+                id="minimum-price"
+                type="number"
+                min="0"
+                step="0.1"
+                inputmode="decimal"
+                placeholder="0"
+                [value]="prixMin() ?? ''"
+                (input)="mettreAJourPrixMin($event)"
+              />
+              <span aria-hidden="true">€</span>
+            </span>
+          </label>
+
+          <label class="price-filter__field" for="maximum-price">
+            <span>Max.</span>
+            <span class="price-filter__input-wrap">
+              <input
+                id="maximum-price"
+                type="number"
+                min="0"
+                step="0.1"
+                inputmode="decimal"
+                placeholder="Sans limite"
+                [value]="prixMax() ?? ''"
+                (input)="mettreAJourPrixMax($event)"
+              />
+              <span aria-hidden="true">€</span>
+            </span>
+          </label>
+        </div>
+
+        <button
+          class="price-filter__reset"
+          type="button"
+          [disabled]="prixMin() === null && prixMax() === null"
+          (click)="reinitialiserIntervallePrix()"
+        >
+          Réinitialiser le prix
+        </button>
+      </section>
     </aside>
 
     <section class="market-catalogue" id="catalogue" aria-labelledby="catalogue-title">
@@ -50,13 +142,87 @@
           <span class="catalogue-header__eyebrow">LA SÉLECTION</span>
           <h2 id="catalogue-title">À découvrir</h2>
         </div>
+        <div class="price-sort" role="group" aria-label="Trier les produits par prix">
+          <span>Trier par prix :</span>
+          <button
+            type="button"
+            [class.active]="triPrix() === 'asc'"
+            [attr.aria-pressed]="triPrix() === 'asc'"
+            (click)="trierParPrix('asc')"
+          >
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 11 8 6l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Croissant
+          </button>
+          <button
+            type="button"
+            [class.active]="triPrix() === 'desc'"
+            [attr.aria-pressed]="triPrix() === 'desc'"
+            (click)="trierParPrix('desc')"
+          >
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="m3 5 5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Décroissant
+          </button>
+          <button
+            type="button"
+            [class.active]="triPrix() === null"
+            [attr.aria-pressed]="triPrix() === null"
+            (click)="trierParPrix(null)"
+          >
+            Par défaut
+          </button>
+        </div>
       </header>
 
       <div class="product-grid">
-        @for (produit of produitsFiltres(); track produit.id) {
+        @for (produit of produitsPagines(); track produit.id) {
           <app-product-card [produit]="produit"></app-product-card>
         }
       </div>
+
+      @if (totalPages() > 1) {
+        <nav class="market-pagination" aria-label="Pagination des produits">
+          <button
+            class="market-pagination__arrow"
+            type="button"
+            aria-label="Page précédente"
+            [disabled]="pageActuelle() === 1"
+            (click)="allerPagePrecedente()"
+          >
+            <span aria-hidden="true">&lt;</span>
+          </button>
+
+          @for (page of pagesVisibles(); track $index) {
+            @if (page === null) {
+              <span class="market-pagination__ellipsis" aria-hidden="true">…</span>
+            } @else {
+              <button
+                class="market-pagination__page"
+                type="button"
+                [class.market-pagination__page--active]="pageActuelle() === page"
+                [attr.aria-current]="pageActuelle() === page ? 'page' : null"
+                [attr.aria-label]="'Page ' + page"
+                (click)="allerPage(page)"
+              >
+                {{ page }}
+              </button>
+            }
+          }
+
+          <button
+            class="market-pagination__arrow"
+            type="button"
+            aria-label="Page suivante"
+            [disabled]="pageActuelle() === totalPages()"
+            (click)="allerPageSuivante()"
+          >
+            <span aria-hidden="true">&gt;</span>
+          </button>
+        </nav>
+      }
 
       @if (produits().length > 0 && produitsFiltres().length === 0) {
         <div class="catalogue-empty">

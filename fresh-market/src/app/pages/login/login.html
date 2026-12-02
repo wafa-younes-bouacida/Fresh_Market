@@ -1,0 +1,70 @@
+<main class="login-page">
+  <section class="login-form-panel" aria-labelledby="login-title">
+    <div class="login-form-panel__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 3 19 6v5c0 4.5-2.9 8.2-7 10-4.1-1.8-7-5.5-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <div class="login-form-panel__heading">
+      <span class="login-form-panel__eyebrow">VOTRE ESPACE</span>
+      <h2 id="login-title">Connexion</h2>
+      <p>Entrez votre adresse e-mail et votre mot de passe.</p>
+    </div>
+
+    <form class="login-form" (ngSubmit)="onSubmit()">
+      <div class="login-form__field">
+        <label for="login-email">Adresse e-mail</label>
+        <div class="login-form__input-wrap">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="2.5" y="4" width="15" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
+            <path d="m3.5 5.5 6.5 5 6.5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <input
+            id="login-email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            placeholder="exemple@courriel.com"
+            [(ngModel)]="email"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="login-form__field">
+        <label for="login-password">Mot de passe</label>
+        <div class="login-form__input-wrap">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="3.5" y="8.5" width="13" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M6.5 8.5V6a3.5 3.5 0 0 1 7 0v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="10" cy="12.8" r="1" fill="currentColor"/>
+          </svg>
+          <input
+            id="login-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Votre mot de passe"
+            [(ngModel)]="password"
+            required
+          />
+        </div>
+      </div>
+
+      @if (erreurConnexion()) {
+        <p class="login-form__error" role="alert">{{ erreurConnexion() }}</p>
+      }
+
+      <button class="login-form__submit" type="submit">
+        <span>Se connecter</span>
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </form>
+
+    <p class="login-form-panel__back">Fresh Market · Des produits frais, tout simplement.</p>
+  </section>
+</main>

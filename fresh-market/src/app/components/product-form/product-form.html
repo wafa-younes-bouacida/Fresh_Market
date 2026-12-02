@@ -1,0 +1,75 @@
+<form (ngSubmit)="onSubmit(form)" #form="ngForm">
+  <h2>{{ produit ? 'Modifier le produit' : 'Ajouter un produit' }}</h2>
+
+  <label for="product-name">Nom du produit</label>
+  <input
+    id="product-name"
+    name="nom"
+    type="text"
+    [(ngModel)]="formProduct.nom"
+    required
+  />
+
+  <label for="product-description">Description</label>
+  <textarea
+    id="product-description"
+    name="description"
+    [(ngModel)]="formProduct.description"
+    required
+  ></textarea>
+
+  <label for="product-price">Prix (€)</label>
+  <input
+    id="product-price"
+    name="prix"
+    type="number"
+    min="0"
+    step="0.01"
+    [(ngModel)]="formProduct.prix"
+    required
+  />
+
+  <label for="product-quantity">Quantité en stock</label>
+  <input
+    id="product-quantity"
+    name="quantite"
+    type="number"
+    min="0"
+    step="1"
+    [(ngModel)]="formProduct.quantite"
+    required
+  />
+
+  <label for="product-category">Catégorie</label>
+  <select
+    id="product-category"
+    name="categorie"
+    [(ngModel)]="formProduct.categorie"
+    required
+  >
+    <option value="" disabled>Choisir une catégorie</option>
+    @for (categorie of categories; track categorie) {
+      <option [value]="categorie">{{ categorie }}</option>
+    }
+  </select>
+
+  <label for="product-image">URL de l’image</label>
+  <input
+    id="product-image"
+    name="imageUrl"
+    type="url"
+    [(ngModel)]="formProduct.imageUrl"
+    required
+  />
+
+  @if (form.submitted && form.invalid) {
+    <p role="alert">Vérifie les champs obligatoires et les valeurs saisies.</p>
+  }
+
+  <div>
+    <button type="button" (click)="cancel.emit()">Annuler</button>
+    <button type="submit">
+      {{ produit ? 'Enregistrer les modifications' : 'Ajouter le produit' }}
+    </button>
+  </div>
+</form>

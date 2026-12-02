@@ -11,7 +11,29 @@
   </div>
 
   <div class="product-card__content">
-    <p class="product-card__eyebrow">{{ produit.categorie || 'Frais & de saison' }}</p>
+    <p
+      class="product-card__eyebrow"
+      [class.product-card__eyebrow--fruit]="produit.categorie === 'Fruits'"
+      [class.product-card__eyebrow--vegetable]="produit.categorie === 'Légumes'"
+      [class.product-card__eyebrow--spice]="produit.categorie === 'Épices'"
+    >
+      @if (produit.categorie === 'Fruits') {
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M10 7.5c-3.1-3.7-6.5-.8-5.4 4.2.8 3.4 3 5.3 5.4 4.1 2.4 1.2 4.6-.7 5.4-4.1 1.1-5-2.3-7.9-5.4-4.2Z" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M10 7.4c-.1-2.6 1.4-4.2 4.1-4.5-.2 2.3-1.6 3.8-4.1 4.5Z" stroke="currentColor" stroke-width="1.4"/>
+        </svg>
+      } @else if (produit.categorie === 'Légumes') {
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M16.5 3.5C9.2 3.4 4 6 4 11.1c0 2.3 1.6 3.7 3.8 3.7 5.1 0 7.7-5.2 8.7-11.3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M3.5 17c2.5-4.3 5.6-6.6 10-9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      } @else if (produit.categorie === 'Épices') {
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="m10 2 1.8 5.2L17 9l-5.2 1.8L10 16l-1.8-5.2L3 9l5.2-1.8L10 2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        </svg>
+      }
+      {{ produit.categorie || 'Frais & de saison' }}
+    </p>
     <h2 class="product-card__name">{{ produit.nom }}</h2>
     <p class="product-card__description">{{ produit.description }}</p>
 

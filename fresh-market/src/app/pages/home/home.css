@@ -13,7 +13,7 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  color: #778477;
+  color: #718273;
   font-size: 0.62rem;
   font-weight: 750;
   letter-spacing: 0.17em;
@@ -21,13 +21,6 @@
 
 .market-hero__eyebrow {
   margin-bottom: 12px;
-}
-
-.market-hero__eyebrow-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #82a27c;
 }
 
 .market-hero__heading {
@@ -48,7 +41,7 @@
 }
 
 .market-hero__heading h1 span {
-  color: var(--color-green);
+  color: #337451;
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 500;
   font-style: italic;
@@ -58,13 +51,6 @@
   margin: 12px 0 0;
   color: var(--color-muted);
   font-size: 0.95rem;
-}
-
-.market-hero__count {
-  flex: 0 0 auto;
-  margin: 0 0 4px;
-  color: var(--color-muted);
-  font-size: 0.8rem;
 }
 
 .market-error {
@@ -82,19 +68,13 @@
   grid-template-columns: minmax(185px, 220px) minmax(0, 1fr);
   align-items: start;
   gap: clamp(28px, 4vw, 48px);
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid #d7e0d5;
   padding-top: 32px;
 }
 
 .market-aside {
   position: sticky;
   top: 104px;
-}
-
-.category-sidebar h2 {
-  margin: 0 0 14px;
-  font-size: 0.9rem;
-  font-weight: 700;
 }
 
 .category-sidebar__list {
@@ -109,23 +89,27 @@
   justify-content: space-between;
   gap: 12px;
   padding: 0 13px;
-  border: 1px solid transparent;
+  border: 1px solid #e0e7de;
   border-radius: 999px;
   color: #647168;
-  background: transparent;
+  background: var(--color-surface);
   cursor: pointer;
   font-size: 0.78rem;
   text-align: left;
   transition:
     color 150ms ease,
     background 150ms ease,
-    border-color 150ms ease;
+    border-color 150ms ease,
+    transform 150ms ease,
+    box-shadow 150ms ease;
 }
 
 .category-sidebar__button:hover {
-  border-color: var(--color-border);
+  transform: translateX(2px);
+  border-color: #9db79e;
   color: var(--color-green);
-  background: #fff;
+  background: #f6f9f4;
+  box-shadow: 0 3px 10px rgb(34 79 53 / 8%);
 }
 
 .category-sidebar__button--active,
@@ -160,6 +144,8 @@
   justify-content: space-between;
   gap: 16px;
   margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e0e6dd;
 }
 
 .catalogue-header h2 {
@@ -228,10 +214,6 @@
     gap: 28px;
     padding-top: 24px;
   }
-
-  .market-aside {
-    display: none;
-  }
 }
 
 @media (max-width: 520px) {
@@ -241,9 +223,6 @@
   }
 
   .market-hero__heading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 10px;
     margin-bottom: 20px;
   }
 
@@ -259,6 +238,10 @@
   .market-hero__count {
     margin: 0;
     font-size: 0.74rem;
+  }
+
+  .catalogue-header {
+    gap: 12px;
   }
 
   .product-grid {
