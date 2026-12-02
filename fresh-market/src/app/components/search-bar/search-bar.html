@@ -1,0 +1,23 @@
+<form class="search-bar" role="search" (submit)="submitSearch($event)">
+  <div class="search-bar__field">
+    <svg class="search-bar__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" stroke-width="1.6"/>
+      <path d="m15.4 15.4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    <label class="search-bar__label" for="product-search">Rechercher un produit</label>
+    <input
+      id="product-search"
+      type="search"
+      name="search"
+      placeholder="Rechercher un fruit, un légume, une épice..."
+      [value]="searchQuery"
+      (input)="updateQuery($event)"
+    />
+  </div>
+  <button class="search-bar__submit" type="submit">
+    <span>Rechercher</span>
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+</form>

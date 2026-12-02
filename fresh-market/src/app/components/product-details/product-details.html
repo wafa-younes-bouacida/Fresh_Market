@@ -1,0 +1,45 @@
+<div class="product-details__backdrop">
+  <article
+    class="product-details"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="'Détails de ' + produit.nom"
+  >
+    <div class="product-details__image-wrap">
+      <img [src]="produit.imageUrl" [alt]="produit.nom" />
+      <span class="product-details__image-label">{{ produit.categorie || 'Frais & de saison' }}</span>
+    </div>
+
+    <div class="product-details__content">
+      <button
+        class="product-details__close"
+        type="button"
+        aria-label="Fermer les détails"
+        (click)="closeDetails()"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+
+      <span class="product-details__eyebrow">{{ produit.categorie || 'Notre sélection' }}</span>
+      <h2>{{ produit.nom }}</h2>
+      <p class="product-details__description">{{ produit.description }}</p>
+
+      <div class="product-details__stock">
+        <span class="product-details__stock-dot"></span>
+        {{ produit.quantite > 0 ? produit.quantite + ' en stock' : 'Indisponible' }}
+      </div>
+
+      <div class="product-details__footer">
+        <span class="product-details__price">
+          {{ produit.prix | currency: 'EUR' : 'symbol' : '1.2-2' : 'fr-FR' }}
+        </span>
+        <button class="product-details__add" type="button" [disabled]="produit.quantite <= 0">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 4v12m-6-6h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          Ajouter au panier
+        </button>
+      </div>
+    </div>
+  </article>
+</div>

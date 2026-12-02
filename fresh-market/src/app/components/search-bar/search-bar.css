@@ -1,0 +1,127 @@
+.search-bar {
+  display: flex;
+  min-height: 54px;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.search-bar__field {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  border: 1px solid #e5e8e1;
+  border-radius: 12px;
+  background: #fff;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.search-bar__field:focus-within {
+  border-color: #9bb3a0;
+  box-shadow: 0 0 0 4px rgb(29 75 59 / 8%);
+}
+
+.search-bar__icon {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+  margin-left: 17px;
+  color: #718078;
+}
+
+.search-bar__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.search-bar input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 16px;
+  border: 0;
+  outline: 0;
+  color: var(--color-ink);
+  background: transparent;
+  font-size: 0.84rem;
+}
+
+.search-bar input::placeholder {
+  color: #9aa39b;
+}
+
+.search-bar__submit {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 18px;
+  border: 1px solid var(--color-green);
+  border-radius: 12px;
+  color: #fff;
+  background: var(--color-green);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 650;
+  transition:
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.search-bar__submit:hover {
+  transform: translateY(-1px);
+  background: var(--color-green-dark);
+}
+
+.search-bar__submit:focus-visible {
+  outline: 3px solid #b7c8b8;
+  outline-offset: 3px;
+}
+
+.search-bar__submit svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 520px) {
+  .search-bar {
+    min-height: 50px;
+    gap: 8px;
+  }
+
+  .search-bar input {
+    padding-right: 10px;
+    padding-left: 11px;
+    font-size: 0.76rem;
+  }
+
+  .search-bar__icon {
+    width: 17px;
+    height: 17px;
+    margin-left: 12px;
+  }
+
+  .search-bar__submit {
+    width: 48px;
+    padding: 0;
+  }
+
+  .search-bar__submit span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+}

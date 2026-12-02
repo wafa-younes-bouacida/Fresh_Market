@@ -1,0 +1,481 @@
+{
+  "produits": [
+    {
+      "id": 1,
+      "nom": "Pommes",
+      "description": "Pommes rouges fraîches et croquantes.",
+      "prix": 2.5,
+      "quantite": 20,
+      "imageUrl": "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6",
+      "categorie": "Fruits"
+    },
+    {
+      "id": 2,
+      "nom": "Bananes",
+      "description": "Bananes mûres, idéales pour une collation.",
+      "prix": 1.8,
+      "quantite": 35,
+      "imageUrl": "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e",
+      "categorie": "Fruits"
+    },
+    {
+      "id": 3,
+      "nom": "Tomates",
+      "description": "Tomates fraîches cultivées localement.",
+      "prix": 3.2,
+      "quantite": 18,
+      "imageUrl": "https://images.unsplash.com/photo-1546470427-e26264be0b0d",
+      "categorie": "Légumes"
+    },
+    {
+      "id": 4,
+      "nom": "Oranges",
+      "description": "Oranges juteuses et parfumées, riches en soleil.",
+      "prix": 2.4,
+      "quantite": 28,
+      "imageUrl": "https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Fruits"
+    },
+    {
+      "id": 5,
+      "nom": "Fraises",
+      "description": "Fraises sucrées et délicates, parfaites au naturel.",
+      "prix": 4.5,
+      "quantite": 16,
+      "imageUrl": "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Fruits"
+    },
+    {
+      "id": 6,
+      "nom": "Avocats",
+      "description": "Avocats fondants à la chair généreuse.",
+      "prix": 1.9,
+      "quantite": 22,
+      "imageUrl": "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Fruits"
+    },
+    {
+      "id": 7,
+      "nom": "Raisins",
+      "description": "Grains croquants et sucrés, à partager en grappes.",
+      "prix": 3.9,
+      "quantite": 19,
+      "imageUrl": "https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Fruits"
+    },
+    {
+      "id": 8,
+      "nom": "Poires",
+      "description": "Poires fondantes, délicieuses fraîches ou pochées.",
+      "prix": 2.8,
+      "quantite": 24,
+      "imageUrl": "https://images.unsplash.com/photo-1519996529931-28324d3a630e?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Fruits"
+    },
+    {
+      "id": 9,
+      "nom": "Mangues",
+      "description": "Mangues mûres à la chair douce et parfumée.",
+      "prix": 2.6,
+      "quantite": 14,
+      "imageUrl": "https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Fruits"
+    },
+    {
+      "id": 10,
+      "nom": "Kiwis",
+      "description": "Kiwis frais et acidulés, riches en saveur.",
+      "prix": 3.2,
+      "quantite": 26,
+      "imageUrl": "https://images.unsplash.com/photo-1585059895524-72359e124b1b?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Fruits"
+    },
+    {
+      "id": 11,
+      "nom": "Ananas",
+      "description": "Ananas parfumé, tendre et délicieusement sucré.",
+      "prix": 3.9,
+      "quantite": 11,
+      "imageUrl": "https://images.unsplash.com/photo-1550258987-190a2d41a8ba?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Fruits"
+    },
+    {
+      "id": 12,
+      "nom": "Citrons",
+      "description": "Citrons lumineux pour relever plats et boissons.",
+      "prix": 2.2,
+      "quantite": 30,
+      "imageUrl": "https://images.unsplash.com/photo-1590502593747-42a996133562?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Fruits"
+    },
+    {
+      "id": 13,
+      "nom": "Myrtilles",
+      "description": "Petites baies fraîches, douces et légèrement acidulées.",
+      "prix": 4.2,
+      "quantite": 17,
+      "imageUrl": "https://images.unsplash.com/photo-1498557850523-fd3d118b962e?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Fruits"
+    },
+    {
+      "id": 14,
+      "nom": "Framboises",
+      "description": "Framboises délicates, cueillies à pleine maturité.",
+      "prix": 4.4,
+      "quantite": 13,
+      "imageUrl": "https://images.unsplash.com/photo-1577069861033-55d04cec4f9e?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Fruits"
+    },
+    {
+      "id": 15,
+      "nom": "Cerises",
+      "description": "Cerises charnues et brillantes, à savourer fraîches.",
+      "prix": 5.9,
+      "quantite": 12,
+      "imageUrl": "https://images.unsplash.com/photo-1528825871115-3581a5387919?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Fruits"
+    },
+    {
+      "id": 16,
+      "nom": "Pastèque",
+      "description": "Pastèque désaltérante, idéale lors des journées chaudes.",
+      "prix": 1.8,
+      "quantite": 9,
+      "imageUrl": "https://images.unsplash.com/photo-1587049633312-d628ae50a8ae?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Fruits"
+    },
+    {
+      "id": 17,
+      "nom": "Melon",
+      "description": "Melon parfumé à la chair tendre et sucrée.",
+      "prix": 2.9,
+      "quantite": 15,
+      "imageUrl": "https://images.unsplash.com/photo-1571575173700-afb9492e6a50?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Fruits"
+    },
+    {
+      "id": 18,
+      "nom": "Pêches",
+      "description": "Pêches juteuses à la peau veloutée.",
+      "prix": 3.7,
+      "quantite": 18,
+      "imageUrl": "https://images.unsplash.com/photo-1629828874514-c1e5103f85c6?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Fruits"
+    },
+    {
+      "id": 19,
+      "nom": "Prunes",
+      "description": "Prunes sucrées et acidulées, à croquer ou cuisiner.",
+      "prix": 3.1,
+      "quantite": 20,
+      "imageUrl": "https://images.unsplash.com/photo-1604495772376-9657f0035eb5?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Fruits"
+    },
+    {
+      "id": 20,
+      "nom": "Abricots",
+      "description": "Abricots tendres et parfumés, gorgés de soleil.",
+      "prix": 4.1,
+      "quantite": 14,
+      "imageUrl": "https://images.unsplash.com/photo-1629828874514-c1e5103f85c6?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Fruits"
+    },
+    {
+      "id": 21,
+      "nom": "Grenades",
+      "description": "Grenades aux grains croquants et délicatement acidulés.",
+      "prix": 2.7,
+      "quantite": 10,
+      "imageUrl": "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Fruits"
+    },
+    {
+      "id": 22,
+      "nom": "Carottes",
+      "description": "Carottes croquantes et naturellement douces.",
+      "prix": 2.3,
+      "quantite": 32,
+      "imageUrl": "https://images.unsplash.com/photo-1445282768818-728615cc910a?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Légumes"
+    },
+    {
+      "id": 23,
+      "nom": "Courgettes",
+      "description": "Courgettes tendres, délicieuses grillées ou poêlées.",
+      "prix": 2.6,
+      "quantite": 21,
+      "imageUrl": "https://images.unsplash.com/photo-1563252722-6434563a985d?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Légumes"
+    },
+    {
+      "id": 24,
+      "nom": "Poivrons",
+      "description": "Poivrons colorés et croquants pour vos recettes.",
+      "prix": 3.4,
+      "quantite": 19,
+      "imageUrl": "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Légumes"
+    },
+    {
+      "id": 25,
+      "nom": "Concombres",
+      "description": "Concombres frais et croquants, parfaits en salade.",
+      "prix": 1.9,
+      "quantite": 23,
+      "imageUrl": "https://images.unsplash.com/photo-1604977042946-1eecc30f269e?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Légumes"
+    },
+    {
+      "id": 26,
+      "nom": "Brocolis",
+      "description": "Brocolis fermes et verts, riches en fraîcheur.",
+      "prix": 2.8,
+      "quantite": 16,
+      "imageUrl": "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Légumes"
+    },
+    {
+      "id": 27,
+      "nom": "Chou-fleur",
+      "description": "Chou-fleur frais, doux et facile à cuisiner.",
+      "prix": 2.7,
+      "quantite": 12,
+      "imageUrl": "https://images.unsplash.com/photo-1568584711271-7f4b9e35f213?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Légumes"
+    },
+    {
+      "id": 28,
+      "nom": "Épinards",
+      "description": "Jeunes feuilles d’épinards tendres et savoureuses.",
+      "prix": 2.5,
+      "quantite": 18,
+      "imageUrl": "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Légumes"
+    },
+    {
+      "id": 29,
+      "nom": "Laitue",
+      "description": "Laitue fraîche aux feuilles légères et croquantes.",
+      "prix": 1.8,
+      "quantite": 20,
+      "imageUrl": "https://images.unsplash.com/photo-1556801712-76c8eb07bbc9?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Légumes"
+    },
+    {
+      "id": 30,
+      "nom": "Oignons",
+      "description": "Oignons jaunes généreux pour relever vos plats.",
+      "prix": 1.6,
+      "quantite": 35,
+      "imageUrl": "https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Légumes"
+    },
+    {
+      "id": 31,
+      "nom": "Pommes de terre",
+      "description": "Pommes de terre polyvalentes, fondantes après cuisson.",
+      "prix": 2.1,
+      "quantite": 40,
+      "imageUrl": "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Légumes"
+    },
+    {
+      "id": 32,
+      "nom": "Aubergines",
+      "description": "Aubergines brillantes à la chair délicate.",
+      "prix": 3.2,
+      "quantite": 14,
+      "imageUrl": "https://images.unsplash.com/photo-1652360470492-581c3bc30df0?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Légumes"
+    },
+    {
+      "id": 33,
+      "nom": "Haricots verts",
+      "description": "Haricots verts fins et croquants, prêts à cuisiner.",
+      "prix": 3.6,
+      "quantite": 17,
+      "imageUrl": "https://images.unsplash.com/photo-1567375698348-5d9d5ae99de0?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Légumes"
+    },
+    {
+      "id": 34,
+      "nom": "Radis",
+      "description": "Radis frais et légèrement piquants, à croquer.",
+      "prix": 1.7,
+      "quantite": 25,
+      "imageUrl": "https://images.unsplash.com/photo-1593020643415-3d5f73d7dbec?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Légumes"
+    },
+    {
+      "id": 35,
+      "nom": "Betteraves",
+      "description": "Betteraves colorées, douces et pleines de caractère.",
+      "prix": 2.4,
+      "quantite": 13,
+      "imageUrl": "https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Légumes"
+    },
+    {
+      "id": 36,
+      "nom": "Asperges",
+      "description": "Asperges délicates à savourer simplement rôties.",
+      "prix": 5.5,
+      "quantite": 11,
+      "imageUrl": "https://images.unsplash.com/photo-1515471209610-dae1c92d8777?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Légumes"
+    },
+    {
+      "id": 37,
+      "nom": "Céleri",
+      "description": "Céleri frais et parfumé pour soupes et salades.",
+      "prix": 2.2,
+      "quantite": 15,
+      "imageUrl": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Légumes"
+    },
+    {
+      "id": 38,
+      "nom": "Poireaux",
+      "description": "Poireaux tendres au goût doux et légèrement sucré.",
+      "prix": 2.6,
+      "quantite": 18,
+      "imageUrl": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Légumes"
+    },
+    {
+      "id": 39,
+      "nom": "Curcuma moulu",
+      "description": "Curcuma chaud et terreux pour illuminer vos plats.",
+      "prix": 3.9,
+      "quantite": 20,
+      "imageUrl": "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Épices"
+    },
+    {
+      "id": 40,
+      "nom": "Cumin en graines",
+      "description": "Graines de cumin au parfum chaud et légèrement citronné.",
+      "prix": 3.5,
+      "quantite": 18,
+      "imageUrl": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Épices"
+    },
+    {
+      "id": 41,
+      "nom": "Paprika doux",
+      "description": "Paprika doux et coloré, idéal pour marinades et légumes.",
+      "prix": 3.2,
+      "quantite": 22,
+      "imageUrl": "https://images.unsplash.com/photo-1532336414038-cf19250c5757?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Épices"
+    },
+    {
+      "id": 42,
+      "nom": "Cannelle moulue",
+      "description": "Cannelle chaleureuse pour desserts, boissons et tajines.",
+      "prix": 3.8,
+      "quantite": 17,
+      "imageUrl": "https://images.unsplash.com/photo-1608198093002-ad4e005484d8?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Épices"
+    },
+    {
+      "id": 43,
+      "nom": "Gingembre moulu",
+      "description": "Gingembre relevé aux notes fraîches et citronnées.",
+      "prix": 3.4,
+      "quantite": 16,
+      "imageUrl": "https://images.unsplash.com/photo-1605333396915-47ed7f7f5a1a?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Épices"
+    },
+    {
+      "id": 44,
+      "nom": "Graines de coriandre",
+      "description": "Coriandre entière au parfum doux et légèrement floral.",
+      "prix": 3.1,
+      "quantite": 19,
+      "imageUrl": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Épices"
+    },
+    {
+      "id": 45,
+      "nom": "Mélange curry",
+      "description": "Mélange équilibré pour apporter chaleur et profondeur.",
+      "prix": 4.2,
+      "quantite": 15,
+      "imageUrl": "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Épices"
+    },
+    {
+      "id": 46,
+      "nom": "Piment doux",
+      "description": "Piment doux et aromatique pour relever sans masquer.",
+      "prix": 3.6,
+      "quantite": 14,
+      "imageUrl": "https://images.unsplash.com/photo-1532336414038-cf19250c5757?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Épices"
+    },
+    {
+      "id": 47,
+      "nom": "Poivre noir",
+      "description": "Poivre noir intense, à moudre juste avant de servir.",
+      "prix": 4.5,
+      "quantite": 21,
+      "imageUrl": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Épices"
+    },
+    {
+      "id": 48,
+      "nom": "Cardamome verte",
+      "description": "Cardamome fraîche et parfumée pour recettes sucrées ou salées.",
+      "prix": 5.2,
+      "quantite": 10,
+      "imageUrl": "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Épices"
+    },
+    {
+      "id": 49,
+      "nom": "Clous de girofle",
+      "description": "Girofle puissant et parfumé, à utiliser avec parcimonie.",
+      "prix": 3.9,
+      "quantite": 13,
+      "imageUrl": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Épices"
+    },
+    {
+      "id": 50,
+      "nom": "Muscade moulue",
+      "description": "Muscade douce et boisée pour sauces et gratins.",
+      "prix": 4.1,
+      "quantite": 12,
+      "imageUrl": "https://images.unsplash.com/photo-1532336414038-cf19250c5757?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Épices"
+    },
+    {
+      "id": 51,
+      "nom": "Safran",
+      "description": "Safran délicat aux notes florales et chaleureuses.",
+      "prix": 8.9,
+      "quantite": 7,
+      "imageUrl": "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Épices"
+    },
+    {
+      "id": 52,
+      "nom": "Anis étoilé",
+      "description": "Anis étoilé aux arômes doux, parfait pour infusions et desserts.",
+      "prix": 4.3,
+      "quantite": 11,
+      "imageUrl": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Épices"
+    },
+    {
+      "id": 53,
+      "nom": "Graines de fenouil",
+      "description": "Fenouil anisé et frais pour assaisonnements et marinades.",
+      "prix": 3.3,
+      "quantite": 16,
+      "imageUrl": "https://images.unsplash.com/photo-1532336414038-cf19250c5757?auto=format&fit=crop&w=800&q=80",
+      "categorie": "Épices"
+    }
+  ]
+}
