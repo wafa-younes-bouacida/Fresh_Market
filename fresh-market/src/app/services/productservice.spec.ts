@@ -44,6 +44,16 @@ describe('Productservice', () => {
     request.flush([product]);
   });
 
+  it('gets a product by id', () => {
+    service.getProductById(product.id).subscribe((foundProduct) => {
+      expect(foundProduct).toEqual(product);
+    });
+
+    const request = httpTestingController.expectOne(`${productsUrl}/${product.id}`);
+    expect(request.request.method).toBe('GET');
+    request.flush(product);
+  });
+
   it('adds a product', () => {
     const { id, ...newProduct } = product;
 

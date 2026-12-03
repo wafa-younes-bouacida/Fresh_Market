@@ -1,4 +1,22 @@
 {
+  "categories": [
+    {
+      "id": 1,
+      "nom": "Fruits"
+    },
+    {
+      "id": 2,
+      "nom": "Légumes"
+    },
+    {
+      "id": 5,
+      "nom": "Épices"
+    },
+    {
+      "nom": "Céréale",
+      "id": 7
+    }
+  ],
   "produits": [
     {
       "id": 1,
@@ -19,13 +37,13 @@
       "categorie": "Fruits"
     },
     {
-      "id": 3,
       "nom": "Tomates",
       "description": "Tomates fraîches cultivées localement.",
-      "prix": 3.2,
-      "quantite": 18,
+      "prix": 3.03,
+      "quantite": 29,
       "imageUrl": "https://images.unsplash.com/photo-1582284540020-8acbe03f4924?auto=format&fit=crop&w=800&q=80",
-      "categorie": "Légumes"
+      "categorie": "Fruits",
+      "id": 3
     },
     {
       "id": 4,
@@ -127,15 +145,6 @@
       "categorie": "Fruits"
     },
     {
-      "id": 15,
-      "nom": "Cerises",
-      "description": "Cerises charnues et brillantes, à savourer fraîches.",
-      "prix": 5.9,
-      "quantite": 12,
-      "imageUrl": "https://images.unsplash.com/photo-1528825871115-3581a5387919?auto=format&fit=crop&w=800&q=80",
-      "categorie": "Fruits"
-    },
-    {
       "id": 16,
       "nom": "Pastèque",
       "description": "Pastèque désaltérante, idéale lors des journées chaudes.",
@@ -145,13 +154,13 @@
       "categorie": "Fruits"
     },
     {
-      "id": 17,
       "nom": "Melon",
-      "description": "Melon parfumé à la chair tendre et sucrée.",
+      "description": "Melon parfumé à la chair tendre et sucrée. yumyyyyyyyyyyy",
       "prix": 2.9,
       "quantite": 15,
       "imageUrl": "https://images.unsplash.com/photo-1571575173700-afb9492e6a50?auto=format&fit=crop&w=800&q=80",
-      "categorie": "Fruits"
+      "categorie": "Fruits",
+      "id": 17
     },
     {
       "id": 18,
@@ -160,15 +169,6 @@
       "prix": 3.7,
       "quantite": 18,
       "imageUrl": "https://images.unsplash.com/photo-1629828874514-c1e5103f2150?auto=format&fit=crop&w=800&q=80",
-      "categorie": "Fruits"
-    },
-    {
-      "id": 19,
-      "nom": "Prunes",
-      "description": "Prunes sucrées et acidulées, à croquer ou cuisiner.",
-      "prix": 3.1,
-      "quantite": 20,
-      "imageUrl": "https://images.unsplash.com/photo-1604495772376-9657f0035eb5?auto=format&fit=crop&w=800&q=80",
       "categorie": "Fruits"
     },
     {
@@ -196,7 +196,7 @@
       "prix": 2.3,
       "quantite": 32,
       "imageUrl": "https://images.unsplash.com/photo-1445282768818-728615cc910a?auto=format&fit=crop&w=800&q=80",
-      "categorie": "Légumes"
+      "categorie": "Légume"
     },
     {
       "id": 23,
@@ -205,7 +205,7 @@
       "prix": 2.6,
       "quantite": 21,
       "imageUrl": "https://images.unsplash.com/photo-1563252722-6434563a985d?auto=format&fit=crop&w=800&q=80",
-      "categorie": "Légumes"
+      "categorie": "Légume"
     },
     {
       "id": 24,
@@ -214,7 +214,7 @@
       "prix": 3.4,
       "quantite": 19,
       "imageUrl": "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=800&q=80",
-      "categorie": "Légumes"
+      "categorie": "Légume"
     },
     {
       "id": 25,
@@ -223,7 +223,7 @@
       "prix": 1.9,
       "quantite": 23,
       "imageUrl": "https://images.unsplash.com/photo-1604977042946-1eecc30f269e?auto=format&fit=crop&w=800&q=80",
-      "categorie": "Légumes"
+      "categorie": "Légume"
     },
     {
       "id": 26,
@@ -232,7 +232,7 @@
       "prix": 2.8,
       "quantite": 16,
       "imageUrl": "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&w=800&q=80",
-      "categorie": "Légumes"
+      "categorie": "Légume"
     },
     {
       "id": 27,
@@ -241,7 +241,7 @@
       "prix": 2.7,
       "quantite": 12,
       "imageUrl": "https://images.unsplash.com/photo-1566842600175-97dca489844f?auto=format&fit=crop&w=800&q=80",
-      "categorie": "Légumes"
+      "categorie": "Légume"
     },
     {
       "id": 28,
@@ -250,7 +250,7 @@
       "prix": 2.5,
       "quantite": 18,
       "imageUrl": "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=800&q=80",
-      "categorie": "Légumes"
+      "categorie": "Légume"
     },
     {
       "id": 29,
@@ -259,7 +259,7 @@
       "prix": 1.8,
       "quantite": 20,
       "imageUrl": "https://images.unsplash.com/photo-1556801712-76c8eb07bbc9?auto=format&fit=crop&w=800&q=80",
-      "categorie": "Légumes"
+      "categorie": "Légume"
     },
     {
       "id": 30,
@@ -268,7 +268,7 @@
       "prix": 1.6,
       "quantite": 35,
       "imageUrl": "https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=800&q=80",
-      "categorie": "Légumes"
+      "categorie": "Légume"
     },
     {
       "id": 31,
@@ -478,17 +478,27 @@
       "categorie": "Épices"
     },
     {
-      "nom": "mangue",
-      "description": "wow",
-      "prix": 3,
-      "quantite": 27,
-      "imageUrl": "https://www.bing.com/images/search?view=detailV2&ccid=KzGdTteO&id=573E3F3069CC6DFF83475C52AB30234EBCC1FA6D&thid=OIP.KzGdTteO07DdsxtBK1SqzwHaE7&mediaurl=https%3a%2f%2fcdn.pixabay.com%2fphoto%2f2016%2f03%2f05%2f22%2f18%2ffood-1239241_1280.jpg&cdnurl=https%3a%2f%2fth.bing.com%2fth%2fid%2fR.2b319d4ed78ed3b0ddb31b412b54aacf%3frik%3dbfrBvE4jMKtSXA%26pid%3dImgRaw%26r%3d0&exph=853&expw=1280&q=MANgue&FORM=IRPRST&ck=02265EE9559FCE91E841F8B76FBF8843&selectedIndex=0&itb=0",
+      "nom": "Blé",
+      "description": "Blé complet",
+      "prix": 3.2,
+      "quantite": 5,
+      "imageUrl": "https://sf2.doctissimo.fr/wp-content/uploads/doctissimo/2024/06/1673364570773.jpeg",
+      "categorie": "Céréale",
+      "id": 55
+    },
+    {
+      "nom": "prunes",
+      "description": "prunes",
+      "prix": 1.69,
+      "quantite": 17,
+      "imageUrl": "https://tse1.mm.bing.net/th/id/OIP.91vHc-R9_2xjktFjr48qeAHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
       "categorie": "Fruits",
-      "id": 54
+      "id": 56
     }
   ],
   "users": [
     {
+      "id": 1,
       "idUser": 1,
       "nom": "Admin",
       "prenom": "Fresh Market",
@@ -497,12 +507,45 @@
       "role": "admin"
     },
     {
+      "id": 2,
       "idUser": 2,
       "nom": "Client",
       "prenom": "Demo",
       "email": "client@gmail.com",
       "password": "client123",
       "role": "user"
+    },
+    {
+      "nom": "Sam",
+      "prenom": "sami",
+      "email": "sam@gmail.com",
+      "password": "sam12345",
+      "id": 3,
+      "idUser": 3,
+      "role": "user"
+    },
+    {
+      "nom": "POPO",
+      "prenom": "PO",
+      "email": "po@gmail.com",
+      "password": "12345678",
+      "id": 4,
+      "idUser": 4,
+      "role": "user"
+    }
+  ],
+  "panier": [
+    {
+      "idUser": 2,
+      "idProduit": 6,
+      "quantite": 1,
+      "id": 1
+    },
+    {
+      "idUser": 2,
+      "idProduit": 5,
+      "quantite": 1,
+      "id": 2
     }
   ]
 }

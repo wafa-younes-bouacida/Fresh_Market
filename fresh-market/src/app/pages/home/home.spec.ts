@@ -3,6 +3,10 @@ import { registerLocaleData } from '@angular/common';
 import localeFr from '@angular/common/locales/fr';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { Categorie } from '../../models/categorie';
+import { Produit } from '../../models/produit';
+import { CategorieService } from '../../services/categorie';
+import { Productservice } from '../../services/productservice';
 
 import { Home } from './home';
 
@@ -21,10 +25,17 @@ describe('Home', () => {
     fixture = TestBed.createComponent(Home);
     component = fixture.componentInstance;
     fixture.detectChanges();
-    TestBed.inject(HttpTestingController)
-      .expectOne('/db.json')
-      .flush({
-        produits: [
+    const httpTestingController = TestBed.inject(HttpTestingController);
+    httpTestingController
+      .expectOne('http://localhost:3000/categories')
+      .flush([
+        { id: 1, nom: 'Fruits' },
+        { id: 2, nom: 'Légumes' },
+        { id: 3, nom: 'Noix' },
+      ] satisfies Categorie[]);
+    httpTestingController
+      .expectOne('http://localhost:3000/produits')
+      .flush([
           {
             id: 1,
             nom: 'Pommes',
@@ -52,8 +63,7 @@ describe('Home', () => {
             imageUrl: 'tomates.jpg',
             categorie: 'Légumes',
           },
-        ],
-      });
+        ] satisfies Produit[]);
     fixture.detectChanges();
     await fixture.whenStable();
   });
@@ -65,6 +75,56 @@ describe('Home', () => {
   it('should render the product list', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.textContent).toContain('Pommes');
+  });
+
+  it('shows registered categories even when they have no products', () => {
+    expect(component.categories()).toContain('Noix');
+    expect(component.nombreProduitsParCategorie('Noix')).toBe(0);
+  });
+
+  it('adds newly registered categories to filters immediately', () => {
+    TestBed.inject(CategorieService).notifyCategoriesChanged([
+      { id: 1, nom: 'Fruits' },
+      { id: 2, nom: 'Légumes' },
+      { id: 3, nom: 'Noix' },
+      { id: 4, nom: 'Miel' },
+    ]);
+
+    expect(component.categories()).toContain('Miel');
+    expect(component.nombreProduitsParCategorie('Miel')).toBe(0);
+  });
+
+  it('updates the active filter and product list after a category rename', () => {
+    const categorieService = TestBed.inject(CategorieService);
+    const productService = TestBed.inject(Productservice);
+    const renamedProducts: Produit[] = [
+      {
+        id: 1,
+        nom: 'Pommes',
+        description: 'Pommes rouges fraîches et croquantes.',
+        prix: 2.5,
+        quantite: 20,
+        imageUrl: 'pommes.jpg',
+        categorie: 'Fruits frais',
+      },
+    ];
+
+    component.trierParCategorie('Fruits');
+    categorieService.notifyCategoriesChanged([
+      { id: 1, nom: 'Fruits frais' },
+      { id: 2, nom: 'Légumes' },
+      { id: 3, nom: 'Noix' },
+    ]);
+    productService.notifyCategoryRenamed({
+      products: renamedProducts,
+      previousName: 'Fruits',
+      newName: 'Fruits frais',
+    });
+
+    expect(component.categorieSelectionnee()).toBe('Fruits frais');
+    expect(component.produits()).toEqual(renamedProducts);
+    expect(component.categories()).toContain('Fruits frais');
+    expect(component.categories()).not.toContain('Fruits');
   });
 
   it('should filter by product name as soon as the first letter is typed', () => {

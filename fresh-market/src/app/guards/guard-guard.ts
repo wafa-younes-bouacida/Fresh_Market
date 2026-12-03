@@ -8,3 +8,14 @@ export const guardGuard: CanActivateFn = () => {
 
   return authService.isAuthenticated() ? true : router.createUrlTree(['/login']);
 };
+
+export const adminGuard: CanActivateFn = () => {
+  const authService = inject(AuthService);
+  const router = inject(Router);
+
+  if (!authService.isAuthenticated()) {
+    return router.createUrlTree(['/login']);
+  }
+
+  return authService.isAdmin() ? true : router.createUrlTree(['/']);
+};

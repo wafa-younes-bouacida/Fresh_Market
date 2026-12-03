@@ -11,7 +11,7 @@
   min-width: 0;
   flex: 1;
   align-items: center;
-  border: 1px solid #d5dfd5;
+  border: 1.5px solid var(--color-input-border);
   border-radius: 12px;
   background: var(--color-field);
   transition:
@@ -20,7 +20,7 @@
 }
 
 .search-bar__field:focus-within {
-  border-color: #82a58a;
+  border-color: var(--color-input-border-focus);
   box-shadow: 0 0 0 4px rgb(29 75 59 / 8%);
 }
 

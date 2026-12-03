@@ -1,4 +1,5 @@
 export interface User {
+  id?: number;
   idUser: number;
   nom: string;
   prenom: string;

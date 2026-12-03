@@ -1,0 +1,113 @@
+<main class="cart-page">
+  <header class="cart-page__header">
+    <span class="cart-page__eyebrow">VOTRE SÉLECTION</span>
+    <h1>Mon panier</h1>
+    <p>Retrouve ici les produits frais que tu as choisis.</p>
+  </header>
+
+  @if (loading()) {
+    <p class="cart-message" role="status">Chargement du panier…</p>
+  }
+
+  @if (errorMessage()) {
+    <p class="cart-message cart-message--error" role="alert">{{ errorMessage() }}</p>
+  }
+
+  @if (statusMessage()) {
+    <p class="cart-message" role="status">{{ statusMessage() }}</p>
+  }
+
+  @if (!loading() && items().length > 0) {
+    <div class="cart-layout">
+      <section class="cart-items" aria-labelledby="cart-items-title">
+        <header class="cart-items__header">
+          <div>
+            <span class="cart-items__eyebrow">LES BONS PRODUITS</span>
+            <h2 id="cart-items-title">Articles ({{ totalItems() }})</h2>
+          </div>
+          <button
+            class="cart-clear"
+            type="button"
+            [disabled]="emptying() || busyItemId() !== null"
+            (click)="emptyCart()"
+          >
+            {{ emptying() ? 'Vidage…' : 'Vider le panier' }}
+          </button>
+        </header>
+
+        @for (item of items(); track item.ligne.id) {
+          <article class="cart-item">
+            @if (item.produit; as produit) {
+              <img class="cart-item__image" [src]="produit.imageUrl" [alt]="produit.nom" />
+              <div class="cart-item__details">
+                <span class="cart-item__category">{{ produit.categorie || 'Frais & de saison' }}</span>
+                <h3>{{ produit.nom }}</h3>
+                <p>{{ produit.prix | currency: 'EUR' : 'symbol' : '1.2-2' : 'fr-FR' }} / unité</p>
+              </div>
+              <div class="cart-item__quantity" [attr.aria-label]="'Quantité de ' + produit.nom">
+                <button
+                  type="button"
+                  [disabled]="busyItemId() !== null || emptying() || item.ligne.quantite <= 1"
+                  [attr.aria-label]="'Diminuer la quantité de ' + produit.nom"
+                  (click)="changeQuantity(item, -1)"
+                >
+                  −
+                </button>
+                <span>{{ item.ligne.quantite }}</span>
+                <button
+                  type="button"
+                  [disabled]="busyItemId() !== null || emptying() || item.ligne.quantite >= produit.quantite"
+                  [attr.aria-label]="'Augmenter la quantité de ' + produit.nom"
+                  (click)="changeQuantity(item, 1)"
+                >
+                  +
+                </button>
+              </div>
+              <strong class="cart-item__subtotal">
+                {{ produit.prix * item.ligne.quantite | currency: 'EUR' : 'symbol' : '1.2-2' : 'fr-FR' }}
+              </strong>
+            } @else {
+              <div class="cart-item__details cart-item__details--missing">
+                <span class="cart-item__category">Produit indisponible</span>
+                <h3>Ce produit n’existe plus</h3>
+                <p>Tu peux le retirer de ton panier.</p>
+              </div>
+            }
+
+            <button
+              class="cart-item__remove"
+              type="button"
+              [disabled]="busyItemId() !== null || emptying()"
+              [attr.aria-label]="'Supprimer ' + (item.produit?.nom ?? 'ce produit') + ' du panier'"
+              (click)="removeFromCart(item)"
+            >
+              Supprimer
+            </button>
+          </article>
+        }
+      </section>
+
+      <aside class="cart-summary" aria-labelledby="cart-summary-title">
+        <span class="cart-items__eyebrow">RÉCAPITULATIF</span>
+        <h2 id="cart-summary-title">Ton panier</h2>
+        <div class="cart-summary__row">
+          <span>Articles</span>
+          <span>{{ totalItems() }}</span>
+        </div>
+        <div class="cart-summary__total">
+          <span>Total</span>
+          <strong>{{ totalPrice() | currency: 'EUR' : 'symbol' : '1.2-2' : 'fr-FR' }}</strong>
+        </div>
+        <p class="cart-summary__note">Le stock sera vérifié au moment de la commande.</p>
+        <a class="cart-summary__continue" routerLink="/">Continuer mes achats</a>
+      </aside>
+    </div>
+  } @else if (!loading() && items().length === 0 && !errorMessage()) {
+    <section class="cart-empty">
+      <span class="cart-empty__icon" aria-hidden="true">⌑</span>
+      <h2>Ton panier est vide</h2>
+      <p>Parcours le marché et ajoute tes produits préférés.</p>
+      <a routerLink="/">Découvrir les produits</a>
+    </section>
+  }
+</main>

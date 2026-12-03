@@ -1,0 +1,82 @@
+<div class="category-modal__backdrop" (click)="close.emit()">
+  <section
+    class="category-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="category-modal-title"
+    (click)="$event.stopPropagation()"
+    (keydown.escape)="close.emit()"
+  >
+    <header class="category-modal__header">
+      <div>
+        <p class="category-modal__eyebrow">ESPACE ADMINISTRATEUR</p>
+        <h2 id="category-modal-title">Gestion des catégories</h2>
+      </div>
+      <button
+        class="category-modal__close"
+        type="button"
+        aria-label="Fermer"
+        (click)="close.emit()"
+      >
+        ×
+      </button>
+    </header>
+
+    @if (errorMessage()) {
+      <p class="category-modal__error" role="alert">{{ errorMessage() }}</p>
+    }
+    @if (successMessage()) {
+      <p class="category-modal__success" role="status">{{ successMessage() }}</p>
+    }
+
+    <form class="category-form" (ngSubmit)="onSubmit()">
+      <label for="category-name">Nom de la catégorie</label>
+      <div class="category-form__controls">
+        <input
+          id="category-name"
+          name="nomCategorie"
+          type="text"
+          [(ngModel)]="nomCategorie"
+          required
+          maxlength="60"
+          placeholder="Ex. Fruits"
+        />
+        <button class="category-form__submit" type="submit">
+          {{ categorieSelectionnee() ? 'Enregistrer' : 'Ajouter' }}
+        </button>
+      </div>
+      @if (categorieSelectionnee()) {
+        <button class="category-form__cancel" type="button" (click)="cancelUpdate()">
+          Annuler la modification
+        </button>
+      }
+    </form>
+
+    <section class="category-list" aria-labelledby="category-list-title">
+      <h3 id="category-list-title">Catégories existantes</h3>
+      @if (isLoading()) {
+        <p aria-live="polite">Chargement des catégories…</p>
+      } @else if (categories().length === 0) {
+        <p class="category-list__empty">Aucune catégorie pour le moment.</p>
+      } @else {
+        <ul>
+          @for (categorie of categories(); track categorie.id) {
+            <li class="category-list__item">
+              <span>{{ categorie.nom }}</span>
+              <div class="category-list__actions">
+                <button type="button" (click)="selectCategorie(categorie)">Modifier</button>
+                <button
+                  class="category-list__delete"
+                  type="button"
+                  (click)="deleteCategorie(categorie)"
+                >
+                  Supprimer
+                </button>
+              </div>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  </section>
+</div>
