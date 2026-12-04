@@ -1,6 +1,7 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, Input, output } from '@angular/core';
+import { Component, inject, Input, output } from '@angular/core';
 import { Produit } from '../../models/produit';
+import { AuthService } from '../../services/auth';
 
 @Component({
   selector: 'app-product-details',
@@ -10,7 +11,9 @@ import { Produit } from '../../models/produit';
 })
 export class ProductDetails {
   @Input() produit!: Produit;
+  readonly authService = inject(AuthService);
   close = output<void>();
+  addToCart = output<Produit>();
 
   closeDetails() {
     this.close.emit();

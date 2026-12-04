@@ -1,8 +1,11 @@
-import { HttpClient } from '@angular/common/http';
-import { Component, computed, OnInit, signal } from '@angular/core';
+import { DestroyRef, Component, computed, inject, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ProductCard } from '../../components/product-card/product-card';
 import { SearchBar } from '../../components/search-bar/search-bar';
+import { Categorie, categoryNamesMatch } from '../../models/categorie';
 import { Produit } from '../../models/produit';
+import { CategorieService } from '../../services/categorie';
+import { Productservice } from '../../services/productservice';
 
 @Component({
   selector: 'app-home',
@@ -11,8 +14,14 @@ import { Produit } from '../../models/produit';
   styleUrl: './home.css',
 })
 export class Home implements OnInit {
+  private readonly categorieService = inject(CategorieService);
+  private readonly productService = inject(Productservice);
+  private readonly destroyRef = inject(DestroyRef);
   produits = signal<Produit[]>([]);
+  categoriesEnregistrees = signal<Categorie[]>([]);
   erreurChargement = signal<string | null>(null);
+  erreurChargementCategories = signal<string | null>(null);
+  erreurSuppression = signal<string | null>(null);
   termeRecherche = signal('');
   triPrix = signal<'asc' | 'desc' | null>(null);
   prixMin = signal<number | null>(null);
@@ -20,14 +29,29 @@ export class Home implements OnInit {
   pageActuelle = signal(1);
   produitsParPage = signal(6);
 
-  categories = computed(() => [
-    'Tous',
-    ...new Set(
-      this.produits()
-        .map((produit) => produit.categorie)
-        .filter((categorie): categorie is string => Boolean(categorie)),
-    ),
-  ]);
+  categories = computed(() => {
+    const categoriesEnregistrees = this.categoriesEnregistrees().map(
+      (categorie) => categorie.nom,
+    );
+    const categoriesProduits: string[] = [];
+
+    for (const produit of this.produits()) {
+      const nom = produit.categorie?.trim();
+      if (
+        nom &&
+        !categoriesEnregistrees.some((categorie) =>
+          categoryNamesMatch(categorie, nom),
+        ) &&
+        !categoriesProduits.some((categorie) =>
+          categoryNamesMatch(categorie, nom),
+        )
+      ) {
+        categoriesProduits.push(nom);
+      }
+    }
+
+    return ['Tous', ...categoriesEnregistrees, ...categoriesProduits];
+  });
   produitsTries= computed(() => {
     const produitsFiltres = this.produitsFiltres();
     if (this.triPrix() === 'asc') {
@@ -47,7 +71,8 @@ export class Home implements OnInit {
     const prixMin = this.prixMin();
     const prixMax = this.prixMax();
     return this.produits().filter((produit) =>
-      (categorie === 'Tous' || produit.categorie === categorie) && 
+      (categorie === 'Tous' ||
+        categoryNamesMatch(produit.categorie ?? '', categorie)) &&
       produit.nom.toLocaleLowerCase().startsWith(terme)&& (prixMin === null || produit.prix >= prixMin) && (prixMax === null || produit.prix <= prixMax)
     );
   });
@@ -82,21 +107,80 @@ produitsPagines = computed(() => {
   return this.produitsTries().slice(debut, fin);
 });
 
-  constructor(private http: HttpClient) {}
-
   rechercherProduits(terme: string): void {
     this.pageActuelle.set(1);
     this.termeRecherche.set(terme);
   }
 
   ngOnInit(): void {
-    this.http.get<{ produits: Produit[] }>('/db.json').subscribe({
-      next: (data) => {
-        this.produits.set(data.produits);
+    this.categorieService.categoriesChanged$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((categories) => {
+        this.categoriesEnregistrees.set(categories);
+        const selectedCategory = this.categorieSelectionnee();
+        if (
+          selectedCategory !== 'Tous' &&
+          !this.categories().some((categorie) =>
+            categoryNamesMatch(categorie, selectedCategory),
+          )
+        ) {
+          this.categorieSelectionnee.set('Tous');
+        }
+      });
+
+    this.productService.categoryRenamed$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(({ products, previousName, newName }) => {
+        this.produits.set(products);
+        if (
+          this.categorieSelectionnee() !== 'Tous' &&
+          categoryNamesMatch(this.categorieSelectionnee(), previousName)
+        ) {
+          this.categorieSelectionnee.set(newName);
+        }
+      });
+
+    this.categorieService.getCategories().subscribe({
+      next: (categories) => {
+        this.categoriesEnregistrees.set(categories);
       },
       error: (error: unknown) => {
-        console.error('Impossible de charger les produits depuis db.json.', error);
+        console.error('Impossible de charger les catégories.', error);
+        this.erreurChargementCategories.set(
+          'Impossible de charger les catégories.',
+        );
+      },
+    });
+
+    this.productService.getProducts().subscribe({
+      next: (produits) => {
+        this.produits.set(produits);
+      },
+      error: (error: unknown) => {
+        console.error('Impossible de charger les produits depuis l’API.', error);
         this.erreurChargement.set('Impossible de charger les produits.');
+      },
+    });
+  }
+
+  supprimerProduit(productId: number): void {
+    if (!window.confirm('Voulez-vous vraiment supprimer ce produit ?')) {
+      return;
+    }
+
+    this.erreurSuppression.set(null);
+    this.productService.deleteProduct(productId).subscribe({
+      next: () => {
+        this.produits.update((produits) =>
+          produits.filter((produit) => produit.id !== productId),
+        );
+        if (this.pageActuelle() > this.totalPages()) {
+          this.pageActuelle.set(Math.max(1, this.totalPages()));
+        }
+      },
+      error: (error: unknown) => {
+        console.error('Impossible de supprimer le produit.', error);
+        this.erreurSuppression.set('La suppression du produit a échoué.');
       },
     });
   }
@@ -111,7 +195,9 @@ produitsPagines = computed(() => {
       return this.produits().length;
     }
 
-    return this.produits().filter((produit) => produit.categorie === categorie).length;
+    return this.produits().filter((produit) =>
+      categoryNamesMatch(produit.categorie ?? '', categorie),
+    ).length;
   }
 
   trierParPrix(ordre: 'asc' | 'desc' | null): void {

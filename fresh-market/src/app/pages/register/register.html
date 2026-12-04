@@ -1,0 +1,124 @@
+<main class="login-page">
+  <section class="login-form-panel" aria-labelledby="register-title">
+    <div class="login-form-panel__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none">
+        <circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.7" />
+        <path
+          d="M3.5 20v-1.3a5.5 5.5 0 0 1 11 0V20M18 8v7m-3.5-3.5h7"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+        />
+      </svg>
+    </div>
+
+    <div class="login-form-panel__heading">
+      <span class="login-form-panel__eyebrow">REJOIGNEZ FRESH MARKET</span>
+      <h2 id="register-title">Créer un compte</h2>
+      <p>Inscrivez-vous pour profiter du marché en tant que client.</p>
+    </div>
+
+    <form
+      #inscriptionForm="ngForm"
+      class="login-form"
+      (ngSubmit)="onSubmit(inscriptionForm)"
+    >
+      <div class="login-form__field">
+        <label for="register-nom">Nom</label>
+        <div class="login-form__input-wrap">
+          <input
+            id="register-nom"
+            name="nom"
+            type="text"
+            autocomplete="family-name"
+            maxlength="80"
+            placeholder="Votre nom"
+            [(ngModel)]="nom"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="login-form__field">
+        <label for="register-prenom">Prénom</label>
+        <div class="login-form__input-wrap">
+          <input
+            id="register-prenom"
+            name="prenom"
+            type="text"
+            autocomplete="given-name"
+            maxlength="80"
+            placeholder="Votre prénom"
+            [(ngModel)]="prenom"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="login-form__field">
+        <label for="register-email">Adresse e-mail</label>
+        <div class="login-form__input-wrap">
+          <input
+            id="register-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            maxlength="254"
+            placeholder="exemple@courriel.com"
+            [(ngModel)]="email"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="login-form__field">
+        <label for="register-password">Mot de passe</label>
+        <div class="login-form__input-wrap">
+          <input
+            id="register-password"
+            name="password"
+            type="password"
+            autocomplete="new-password"
+            minlength="8"
+            placeholder="8 caractères minimum"
+            [(ngModel)]="password"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="login-form__field">
+        <label for="register-password-confirmation">Confirmer le mot de passe</label>
+        <div class="login-form__input-wrap">
+          <input
+            id="register-password-confirmation"
+            name="confirmationMotDePasse"
+            type="password"
+            autocomplete="new-password"
+            placeholder="Répétez votre mot de passe"
+            [(ngModel)]="confirmationMotDePasse"
+            required
+          />
+        </div>
+      </div>
+
+      @if (errorMessage()) {
+        <p class="login-form__error" role="alert">{{ errorMessage() }}</p>
+      }
+
+      <button
+        class="login-form__submit"
+        type="submit"
+        [disabled]="isSubmitting()"
+        [attr.aria-busy]="isSubmitting()"
+      >
+        <span>{{ isSubmitting() ? 'Création du compte…' : 'Créer mon compte client' }}</span>
+      </button>
+    </form>
+
+    <p class="login-form-panel__back">
+      Vous avez déjà un compte ?
+      <a routerLink="/login">Se connecter</a>
+    </p>
+  </section>
+</main>

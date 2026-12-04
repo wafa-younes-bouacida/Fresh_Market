@@ -238,7 +238,7 @@
   align-items: center;
   gap: 11px;
   padding: 0 14px;
-  border: 1px solid #dce4da;
+  border: 1.5px solid var(--color-input-border);
   border-radius: 11px;
   color: #829084;
   background: var(--color-field);
@@ -249,7 +249,7 @@
 }
 
 .login-form__input-wrap:focus-within {
-  border-color: #83a98b;
+  border-color: var(--color-input-border-focus);
   background: var(--color-field);
   box-shadow: 0 0 0 4px rgb(40 113 78 / 9%);
 }

@@ -29,6 +29,9 @@
     @if (erreurChargement(); as erreur) {
       <p class="market-error" role="alert">{{ erreur }}</p>
     }
+    @if (erreurSuppression(); as erreur) {
+      <p class="market-error" role="alert">{{ erreur }}</p>
+    }
   </section>
 
   <div class="market-layout">
@@ -41,6 +44,9 @@
           </svg>
           Catégories
         </h2>
+        @if (erreurChargementCategories()) {
+          <p role="alert">{{ erreurChargementCategories() }}</p>
+        }
         <div class="category-sidebar__list">
           @for (categorie of categories(); track categorie) {
             <button
@@ -179,7 +185,10 @@
 
       <div class="product-grid">
         @for (produit of produitsPagines(); track produit.id) {
-          <app-product-card [produit]="produit"></app-product-card>
+          <app-product-card
+            [produit]="produit"
+            (deleteProduct)="supprimerProduit($event)"
+          ></app-product-card>
         }
       </div>
 

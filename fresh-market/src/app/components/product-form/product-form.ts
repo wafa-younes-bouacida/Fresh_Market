@@ -1,5 +1,13 @@
-import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  Output,
+  SimpleChanges,
+} from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
+import { categoryNamesMatch } from '../../models/categorie';
 import { Produit } from '../../models/produit';
 
 type ProductFormDraft = Omit<Produit, 'id' | 'prix' | 'quantite' | 'categorie'> & {
@@ -21,23 +29,40 @@ export type ProductFormSubmission = Omit<Produit, 'id' | 'categorie'> & {
 })
 export class ProductForm implements OnChanges {
   @Input() produit: Produit | null = null;
-  @Input() categories = ['Fruits', 'Légumes', 'Épices'];
+  @Input() categories: string[] = [];
+  @Input() categoryRename: { previousName: string; newName: string } | null = null;
   @Output() save = new EventEmitter<ProductFormSubmission>();
   @Output() cancel = new EventEmitter<void>();
 
   formProduct: ProductFormDraft = this.createEmptyProduct();
 
-  ngOnChanges(): void {
-    this.formProduct = this.produit
-      ? {
-          nom: this.produit.nom,
-          description: this.produit.description,
-          prix: this.produit.prix,
-          quantite: this.produit.quantite,
-          imageUrl: this.produit.imageUrl,
-          categorie: this.produit.categorie ?? '',
-        }
-      : this.createEmptyProduct();
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['produit']) {
+      this.formProduct = this.produit
+        ? {
+            nom: this.produit.nom,
+            description: this.produit.description,
+            prix: this.produit.prix,
+            quantite: this.produit.quantite,
+            imageUrl: this.produit.imageUrl,
+            categorie: this.produit.categorie ?? '',
+          }
+        : this.createEmptyProduct();
+    }
+
+    if (
+      changes['categoryRename'] &&
+      this.categoryRename &&
+      categoryNamesMatch(
+        this.formProduct.categorie,
+        this.categoryRename.previousName,
+      )
+    ) {
+      this.formProduct = {
+        ...this.formProduct,
+        categorie: this.categoryRename.newName,
+      };
+    }
   }
 
   onSubmit(form: NgForm): void {

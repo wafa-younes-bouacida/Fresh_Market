@@ -184,8 +184,8 @@
   font-size: 0.72rem;
   font-weight: 650;
   transition:
-    color 160ms ease,
-    background 160ms ease,
+    color 220ms ease,
+    background 220ms ease,
     transform 160ms ease;
 }
 
@@ -221,9 +221,34 @@
   font-size: 0.68rem;
 }
 
-.product-card__details-button:hover {
+.product-card__cart-feedback {
+  margin: 4px 0 0;
+  color: var(--color-green-dark);
+  font-size: 0.68rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.product-card__cart-feedback--error {
+  color: #963f31;
+}
+
+.product-card__details-button:not(.product-card__delete-button):hover {
   color: var(--color-green-dark);
   background: #f3f5f0;
+}
+
+.product-card__delete-button {
+  border: 1px solid #efd6cf;
+  color: #a94f3f;
+  background: #fff5f1;
+  font-weight: 700;
+}
+
+.product-card__delete-button:hover {
+  border-color: #d4a095;
+  color: #eeeeee;
+  background: #992707;
 }
 
 .product-card__button:focus-visible,

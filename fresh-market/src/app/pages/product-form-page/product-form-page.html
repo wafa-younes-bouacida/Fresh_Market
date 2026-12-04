@@ -1,7 +1,19 @@
 <main>
-  @if (errorMessage) {
-    <p role="alert">{{ errorMessage }}</p>
+  @if (errorMessage(); as message) {
+    <p role="alert">{{ message }}</p>
   }
 
-  <app-product-form (save)="saveProduct($event)" (cancel)="cancel()" />
+  @if (isLoading()) {
+    <p aria-live="polite">Chargement du produit…</p>
+  }
+
+  @if (!isLoading() && (!isEditing || produit())) {
+    <app-product-form
+      [produit]="produit()"
+      [categories]="categories()"
+      [categoryRename]="categoryRename()"
+      (save)="saveProduct($event)"
+      (cancel)="cancel()"
+    />
+  }
 </main>

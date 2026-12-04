@@ -33,12 +33,19 @@
         <span class="product-details__price">
           {{ produit.prix | currency: 'EUR' : 'symbol' : '1.2-2' : 'fr-FR' }}
         </span>
-        <button class="product-details__add" type="button" [disabled]="produit.quantite <= 0">
-          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M10 4v12m-6-6h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-          </svg>
-          Ajouter au panier
-        </button>
+        @if (!authService.isAdmin()) {
+          <button
+            class="product-details__add"
+            type="button"
+            [disabled]="produit.quantite <= 0"
+            (click)="addToCart.emit(produit)"
+          >
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 4v12m-6-6h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            Ajouter au panier
+          </button>
+        }
       </div>
     </div>
   </article>

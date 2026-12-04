@@ -1,0 +1,229 @@
+:host {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.category-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  overflow-y: auto;
+  place-items: center;
+  padding: 20px;
+  background: rgb(26 39 31 / 58%);
+  backdrop-filter: blur(5px);
+}
+
+.category-modal {
+  width: min(100%, 560px);
+  max-height: min(720px, 90dvh);
+  overflow-y: auto;
+  padding: clamp(22px, 5vw, 34px);
+  border: 1px solid #e3e9e0;
+  border-radius: 22px;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  box-shadow: 0 24px 70px rgb(22 38 29 / 24%);
+}
+
+.category-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.category-modal__eyebrow {
+  margin: 0 0 7px;
+  color: #9a7a48;
+  font-size: 0.62rem;
+  font-weight: 750;
+  letter-spacing: 0.15em;
+}
+
+.category-modal h2 {
+  margin: 0;
+  font-size: clamp(1.45rem, 4vw, 1.8rem);
+  letter-spacing: -0.05em;
+}
+
+.category-modal__close {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  color: var(--color-muted);
+  background: var(--color-field);
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+
+.category-form {
+  display: grid;
+  gap: 9px;
+  margin-top: 24px;
+}
+
+.category-form label,
+.category-list h3 {
+  color: #405147;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.category-form__controls {
+  display: flex;
+  gap: 9px;
+}
+
+.category-form input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid var(--color-input-border);
+  border-radius: 10px;
+  outline: 0;
+  color: var(--color-ink);
+  background: var(--color-field);
+  font: inherit;
+}
+
+.category-form input:focus {
+  border-color: var(--color-input-border-focus);
+  box-shadow: 0 0 0 3px rgb(40 113 78 / 9%);
+}
+
+.category-form__submit,
+.category-list__actions button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--color-green);
+  border-radius: 10px;
+  color: #fff;
+  background: linear-gradient(110deg, #28724d, #368256);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.category-form__submit {
+  flex: 0 0 auto;
+}
+
+.category-form__cancel {
+  justify-self: start;
+  padding: 2px 0;
+  border: 0;
+  color: var(--color-muted);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.72rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.category-list {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+.category-list h3 {
+  margin: 0 0 12px;
+}
+
+.category-list ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.category-list__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid #e1e8dd;
+  border-radius: 11px;
+  background: #f3f2e9;
+  font-size: 0.82rem;
+}
+
+.category-list__actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 7px;
+}
+
+.category-list__actions button {
+  min-height: 34px;
+  padding: 0 10px;
+  font-size: 0.68rem;
+}
+
+.category-list__actions .category-list__delete {
+  border-color: #efd6cf;
+  color: #a94f3f;
+  background: #fff5f1;
+}
+
+.category-modal__error {
+  margin: 16px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #f0d7d0;
+  border-radius: 9px;
+  color: #9a3e2e;
+  background: #fff7f4;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.category-modal__success {
+  margin: 16px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #d5e7d5;
+  border-radius: 9px;
+  color: #286343;
+  background: #f0f8f0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.category-list__empty {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+.category-modal button:focus-visible {
+  outline: 3px solid #b7c8b8;
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  :host,
+  .category-modal__backdrop {
+    padding: 12px;
+  }
+
+  .category-modal {
+    border-radius: 17px;
+  }
+
+  .category-list__item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
