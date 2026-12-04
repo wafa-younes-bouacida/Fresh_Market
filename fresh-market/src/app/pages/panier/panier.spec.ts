@@ -1,36 +1,33 @@
+import { registerLocaleData } from '@angular/common';
+import localeFr from '@angular/common/locales/fr';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { of } from 'rxjs';
 import { LignePanier } from '../../models/panier';
 import { Produit } from '../../models/produit';
 import { AuthService } from '../../services/auth';
 import { PanierService } from '../../services/panier-service';
 import { Productservice } from '../../services/productservice';
+import { vi } from 'vitest';
 
 import { Panier } from './panier';
+
+registerLocaleData(localeFr, 'fr-FR');
 
 describe('Panier', () => {
   let component: Panier;
   let fixture: ComponentFixture<Panier>;
-  let getCartCalls: number;
-  let updateQuantityCalls: number;
-  let panierServiceMock: Pick<
+  let panierApi: Pick<
     PanierService,
-    'getPanierByUserId' | 'updateQuantity'
+    'getPanierByUserId' | 'updateQuantity' | 'deleteFromPanier' | 'emptyCart'
   >;
 
   beforeEach(async () => {
-    getCartCalls = 0;
-    updateQuantityCalls = 0;
-    panierServiceMock = {
-      getPanierByUserId: () => {
-        getCartCalls += 1;
-        return of([]);
-      },
-      updateQuantity: (ligne, quantite) => {
-        updateQuantityCalls += 1;
-        return of({ ...ligne, quantite });
-      },
+    panierApi = {
+      getPanierByUserId: () => of([]),
+      updateQuantity: (ligne, quantite) => of({ ...ligne, quantite }),
+      deleteFromPanier: () => of(undefined),
+      emptyCart: () => of(undefined),
     };
 
     await TestBed.configureTestingModule({
@@ -43,7 +40,7 @@ describe('Panier', () => {
         },
         {
           provide: PanierService,
-          useValue: panierServiceMock,
+          useValue: panierApi,
         },
         {
           provide: Productservice,
@@ -65,28 +62,35 @@ describe('Panier', () => {
     expect(fixture.nativeElement.textContent).toContain('Ton panier est vide');
   });
 
-  it('updates the displayed quantity without reloading the cart', () => {
+  it('updates quantity in place without navigating away from the cart', () => {
     const ligne: LignePanier = {
       id: 8,
       idUser: 2,
-      idProduit: 1,
+      idProduit: 3,
       quantite: 1,
     };
     const produit: Produit = {
-      id: 1,
-      nom: 'Pommes',
-      description: 'Pommes fraîches.',
-      prix: 2.5,
-      quantite: 5,
-      imageUrl: 'pommes.jpg',
+      id: 3,
+      nom: 'Oranges',
+      description: 'Oranges fraîches',
+      prix: 2.4,
+      quantite: 10,
+      imageUrl: 'oranges.jpg',
     };
-    const cartLoadCount = getCartCalls;
-
+    const updateSpy = vi.spyOn(panierApi, 'updateQuantity');
+    const router = TestBed.inject(Router);
+    const currentUrl = router.url;
     component.items.set([{ ligne, produit }]);
-    component.changeQuantity({ ligne, produit }, 1);
+    fixture.detectChanges();
 
-    expect(updateQuantityCalls).toBe(1);
+    fixture.nativeElement
+      .querySelector('[aria-label="Augmenter la quantité de Oranges"]')
+      .click();
+    fixture.detectChanges();
+
+    expect(updateSpy).toHaveBeenCalledWith(ligne, 2, produit.quantite);
     expect(component.items()[0].ligne.quantite).toBe(2);
-    expect(getCartCalls).toBe(cartLoadCount);
+    expect(router.url).toBe(currentUrl);
+    expect(fixture.nativeElement.textContent).toContain('4,80');
   });
 });

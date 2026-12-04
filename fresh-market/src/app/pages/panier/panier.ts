@@ -45,7 +45,12 @@ export class Panier implements OnInit {
     this.loadCart();
   }
 
-  changeQuantity(item: PanierItemView, difference: number): void {
+  changeQuantity(
+    item: PanierItemView,
+    difference: number,
+    event?: MouseEvent,
+  ): void {
+    event?.preventDefault();
     if (!item.produit || this.busyItemId() !== null || this.emptying()) {
       return;
     }
@@ -58,6 +63,13 @@ export class Panier implements OnInit {
     this.errorMessage.set(null);
     this.statusMessage.set(null);
     this.busyItemId.set(item.ligne.id);
+    this.items.update((items) =>
+      items.map((currentItem) =>
+        currentItem.ligne.id === item.ligne.id
+          ? { ...currentItem, ligne: { ...currentItem.ligne, quantite } }
+          : currentItem,
+      ),
+    );
 
     this.panierService
       .updateQuantity(item.ligne, quantite, item.produit.quantite)
@@ -73,6 +85,13 @@ export class Panier implements OnInit {
           this.busyItemId.set(null);
         },
         error: (error: unknown) => {
+          this.items.update((items) =>
+            items.map((currentItem) =>
+              currentItem.ligne.id === item.ligne.id
+                ? { ...currentItem, ligne: item.ligne }
+                : currentItem,
+            ),
+          );
           this.errorMessage.set(
             this.getErrorMessage(error, 'Impossible de modifier la quantité.'),
           );

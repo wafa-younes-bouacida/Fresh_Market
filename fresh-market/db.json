@@ -13,8 +13,12 @@
       "nom": "Épices"
     },
     {
-      "nom": "Céréale",
+      "nom": "Céréales",
       "id": 7
+    },
+    {
+      "nom": "Noix",
+      "id": 8
     }
   ],
   "produits": [
@@ -39,8 +43,8 @@
     {
       "nom": "Tomates",
       "description": "Tomates fraîches cultivées localement.",
-      "prix": 3.03,
-      "quantite": 29,
+      "prix": 3.06,
+      "quantite": 30,
       "imageUrl": "https://images.unsplash.com/photo-1582284540020-8acbe03f4924?auto=format&fit=crop&w=800&q=80",
       "categorie": "Fruits",
       "id": 3
@@ -483,7 +487,7 @@
       "prix": 3.2,
       "quantite": 5,
       "imageUrl": "https://sf2.doctissimo.fr/wp-content/uploads/doctissimo/2024/06/1673364570773.jpeg",
-      "categorie": "Céréale",
+      "categorie": "Céréales",
       "id": 55
     },
     {
@@ -494,6 +498,15 @@
       "imageUrl": "https://tse1.mm.bing.net/th/id/OIP.91vHc-R9_2xjktFjr48qeAHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
       "categorie": "Fruits",
       "id": 56
+    },
+    {
+      "nom": "noix",
+      "description": "NOIX",
+      "prix": 1.77,
+      "quantite": 5,
+      "imageUrl": "https://th.bing.com/th/id/R.8f504d3079b7564ef8d6865320e8988a?rik=g0dQ6RCCuPeKQw&pid=ImgRaw&r=0",
+      "categorie": "Noix",
+      "id": 57
     }
   ],
   "users": [
@@ -537,15 +550,21 @@
   "panier": [
     {
       "idUser": 2,
-      "idProduit": 6,
-      "quantite": 1,
+      "idProduit": 1,
+      "quantite": 20,
       "id": 1
+    },
+    {
+      "idUser": 2,
+      "idProduit": 2,
+      "quantite": 7,
+      "id": 2
     },
     {
       "idUser": 2,
       "idProduit": 5,
       "quantite": 1,
-      "id": 2
+      "id": 3
     }
   ]
 }
